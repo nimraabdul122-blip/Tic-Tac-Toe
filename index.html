@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game</title>
+
+<style>
+  body {
+    background: #f2f2f2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: sans-serif;
+  }
+
+  .container {
+    display: grid;
+    grid-template-columns: repeat(3, 90px);
+    gap: 5px;
+  }
+
+  .box {
+    width: 90px;
+    height: 90px;
+    background: white;
+    border: 2px solid black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    cursor: pointer;
+  }
+
+  .box:hover {
+    background: #ddd;
+  }
+
+  .sty {
+    margin-top: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+  }
+
+  #status {
+    margin-top: 15px;
+    font-weight: bold;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div onclick="handler(this)" id="0" class="box"></div>
+  <div onclick="handler(this)" id="1" class="box"></div>
+  <div onclick="handler(this)" id="2" class="box"></div>
+  <div onclick="handler(this)" id="3" class="box"></div>
+  <div onclick="handler(this)" id="4" class="box"></div>
+  <div onclick="handler(this)" id="5" class="box"></div>
+  <div onclick="handler(this)" id="6" class="box"></div>
+  <div onclick="handler(this)" id="7" class="box"></div>
+  <div onclick="handler(this)" id="8" class="box"></div>
+</div>
+
+<div id="status">Player X Turn</div>
+
+<button class="sty" onclick="resetGame()">Reset Game</button>
+
+<script>
+let player = "X";
+let arr = [null, null, null, null, null, null, null, null, null];
+let gameOver = false;
+
+function winner() {
+  if (
+    arr[0] !== null && arr[0] === arr[1] && arr[1] === arr[2] ||
+    arr[3] !== null && arr[3] === arr[4] && arr[4] === arr[5] ||
+    arr[6] !== null && arr[6] === arr[7] && arr[7] === arr[8] ||
+
+    arr[0] !== null && arr[0] === arr[3] && arr[3] === arr[6] ||
+    arr[1] !== null && arr[1] === arr[4] && arr[4] === arr[7] ||
+    arr[2] !== null && arr[2] === arr[5] && arr[5] === arr[8] ||
+
+    arr[0] !== null && arr[0] === arr[4] && arr[4] === arr[8] ||
+    arr[2] !== null && arr[2] === arr[4] && arr[4] === arr[6]
+  ) {
+    document.getElementById("status").innerText = player + " Wins 🎉";
+    gameOver = true;
+    return;
+  }
+
+  // Draw
+  if (!arr.includes(null)) {
+    document.getElementById("status").innerText = "Draw 🤝";
+    gameOver = true;
+  }
+}
+
+function handler(i) {
+  let id = i.id;
+
+  if (arr[id] !== null || gameOver) return;
+
+  arr[id] = player;
+  i.innerText = player;
+
+  winner();
+
+  if (!gameOver) {
+    player = player === "X" ? "O" : "X";
+    document.getElementById("status").innerText = "Player " + player + " Turn";
+  }
+}
+
+function resetGame() {
+  arr = [null, null, null, null, null, null, null, null, null];
+  player = "X";
+  gameOver = false;
+
+  document.querySelectorAll(".box").forEach(box => {
+    box.innerText = "";
+  });
+
+  document.getElementById("status").innerText = "Player X Turn";
+}
+</script>
+
+</body>
+</html>
